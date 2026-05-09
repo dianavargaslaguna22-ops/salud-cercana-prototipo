@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salud cercana - Prototipo funcional</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7fb;color:#1f2937}
+header{background:#0f766e;color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:28px} header span{font-size:14px}
+nav{background:white;border-bottom:1px solid #d1d5db;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:5}
+nav button{border:1px solid #0f766e;background:white;color:#0f766e;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#0f766e;color:white}
+main{max-width:1080px;margin:26px auto;padding:0 16px}
+.screen{display:none;background:white;border-radius:18px;box-shadow:0 8px 25px rgba(15,118,110,.12);padding:28px;min-height:520px;border:1px solid #e5e7eb}
+.screen.active{display:block}
+.title{font-size:30px;margin:0 0 12px;color:#115e59}
+.subtitle{color:#6b7280;font-size:17px;line-height:1.5;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+.card h3{margin:0 0 10px;color:#115e59}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:16px;background:white}
+textarea{min-height:90px;resize:vertical}
+.btn{display:inline-block;background:#0f766e;color:white;border:none;border-radius:12px;padding:13px 18px;margin-top:16px;font-weight:bold;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.secondary{background:#2563eb}.btn.warning{background:#b45309}
+.pill{display:inline-block;background:#e0f2fe;color:#075985;padding:7px 10px;border-radius:999px;font-size:13px;font-weight:bold;margin:4px 4px 4px 0}
+table{width:100%;border-collapse:collapse;border-radius:14px;background:white;overflow:hidden}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left} th{background:#ccfbf1;color:#134e4a}
+.phone{max-width:400px;margin:auto;background:#111827;padding:16px;border-radius:28px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.phone-screen{background:white;border-radius:20px;padding:20px;min-height:520px}
+.whatsapp{background:#dcfce7;border-radius:14px;padding:14px;border:1px solid #86efac;margin-top:20px}
+.video-box{background:#0f172a;color:white;min-height:260px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;margin:16px 0}
+.status{font-weight:bold;color:#0f766e}
+</style>
+</head>
+<body>
+<header><div><h1>Salud cercana</h1><span>Prototipo funcional PWA para adultos mayores rurales</span></div><span>Fase 4 - Componente práctico</span></header>
+<nav>
+<button class="active" onclick="showScreen('inicio',this)">Inicio</button>
+<button onclick="showScreen('login',this)">Registro/Login</button>
+<button onclick="showScreen('menu',this)">Menú principal</button>
+<button onclick="showScreen('citas',this)">Agendar cita</button>
+<button onclick="showScreen('recordatorio',this)">Recordatorio</button>
+<button onclick="showScreen('teleconsulta',this)">Teleconsulta</button>
+<button onclick="showScreen('admin',this)">Panel administrativo</button>
+</nav>
+<main>
+<section id="inicio" class="screen active"><div class="phone"><div class="phone-screen"><h2 class="title">Salud cercana</h2><p class="subtitle">Acceso simple a servicios de salud para adultos mayores en zonas rurales con baja conectividad.</p><div class="card"><h3>Servicios principales</h3><span class="pill">Agendamiento</span><span class="pill">Recordatorios</span><span class="pill">Teleconsulta</span><span class="pill">Bajo consumo de datos</span></div><button class="btn" onclick="showScreenById('login')">Ingresar</button> <button class="btn secondary" onclick="showScreenById('login')">Registrarse</button></div></div></section>
+<section id="login" class="screen"><h2 class="title">Registro o login de usuario</h2><p class="subtitle">Formulario simplificado para facilitar el acceso de adultos mayores, cuidadores y personal de salud.</p><div class="grid"><div class="card"><h3>Ingresar</h3><label>Documento o correo</label><input value="diana@example.com"><label>Contraseña</label><input type="password" value="123456"><button class="btn" onclick="showScreenById('menu')">Ingresar</button></div><div class="card"><h3>Registro rápido</h3><label>Nombre completo</label><input value="María del Carmen"><label>Teléfono</label><input value="300 000 0000"><label>Rol</label><select><option>Adulto mayor</option><option>Cuidador</option><option>Personal de salud</option></select><button class="btn secondary">Crear cuenta</button></div></div></section>
+<section id="menu" class="screen"><h2 class="title">Menú principal</h2><p class="subtitle">Opciones claras, botones grandes y navegación sencilla para usuarios con baja experiencia digital.</p><div class="grid"><div class="card"><h3>Agendar cita</h3><p>Programar una consulta médica presencial o virtual.</p><button class="btn" onclick="showScreenById('citas')">Agendar</button></div><div class="card"><h3>Mis citas</h3><p>Consultar fecha, hora y estado de citas médicas.</p><button class="btn secondary">Ver citas</button></div><div class="card"><h3>Teleconsulta</h3><p>Acceso rápido a orientación médica básica.</p><button class="btn" onclick="showScreenById('teleconsulta')">Iniciar</button></div><div class="card"><h3>Recordatorios</h3><p>Mensajes por SMS o WhatsApp antes de la cita.</p><button class="btn warning" onclick="showScreenById('recordatorio')">Ver recordatorio</button></div></div></section>
+<section id="citas" class="screen"><h2 class="title">Agendamiento de citas médicas</h2><p class="subtitle">Registro de cita con campos básicos para facilitar el uso en zonas rurales.</p><div class="grid"><div class="card"><label>Paciente</label><input value="José Ramírez"><label>Tipo de consulta</label><select><option>Medicina general</option><option>Control de hipertensión</option><option>Teleconsulta básica</option></select><label>Fecha</label><input type="date" value="2026-05-12"><label>Hora</label><input type="time" value="09:00"><label>Motivo</label><textarea>Control médico y revisión de tratamiento.</textarea><button class="btn">Confirmar cita</button></div><div class="card"><h3>Cita registrada</h3><p><strong>Paciente:</strong> José Ramírez</p><p><strong>Fecha:</strong> 12/05/2026</p><p><strong>Hora:</strong> 09:00 a.m.</p><p><strong>Estado:</strong> <span class="status">Confirmada</span></p></div></div></section>
+<section id="recordatorio" class="screen"><h2 class="title">Recordatorio SMS o WhatsApp simulado</h2><p class="subtitle">Simulación del envío de recordatorios por canales conocidos y de bajo consumo de datos.</p><div class="phone"><div class="phone-screen"><h3>WhatsApp - Salud cercana</h3><div class="whatsapp"><p><strong>Salud cercana:</strong></p><p>Señor José Ramírez, recuerde su cita médica el día <strong>12 de mayo de 2026</strong> a las <strong>9:00 a.m.</strong></p><p>Lugar: Centro de salud rural.</p><p>Responda CONFIRMAR para aceptar.</p></div><button class="btn">Confirmar asistencia</button></div></div></section>
+<section id="teleconsulta" class="screen"><h2 class="title">Teleconsulta básica</h2><p class="subtitle">Pantalla simulada para orientación médica remota en condiciones de baja conectividad.</p><div class="video-box"><div><h2>Teleconsulta activa</h2><p>Conectado con: Dra. Ana Rodríguez</p><p>Estado de conexión: estable con bajo consumo de datos</p></div></div><button class="btn">Iniciar teleconsulta</button> <button class="btn warning">Finalizar</button></section>
+<section id="admin" class="screen"><h2 class="title">Panel administrativo</h2><p class="subtitle">Vista del personal de salud para consultar pacientes, citas agendadas y estado de atención.</p><table><thead><tr><th>Paciente</th><th>Tipo de cita</th><th>Fecha</th><th>Estado</th></tr></thead><tbody><tr><td>José Ramírez</td><td>Medicina general</td><td>12/05/2026 - 09:00</td><td>Confirmada</td></tr><tr><td>María del Carmen</td><td>Teleconsulta</td><td>12/05/2026 - 10:30</td><td>Pendiente</td></tr><tr><td>Elena Torres</td><td>Control hipertensión</td><td>13/05/2026 - 08:00</td><td>Recordatorio enviado</td></tr></tbody></table><button class="btn">Actualizar estado</button></section>
+</main>
+<script>
+function showScreen(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showScreenById(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));}
+</script>
+</body>
+</html>
